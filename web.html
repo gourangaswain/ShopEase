@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Web Design</title>
+
+    <style>
+
+        /* GENERAL CSS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            background: #2563eb;
+            padding: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e40af;
+        }
+
+        /* GRID LAYOUT */
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #0002;
+        }
+
+        .card:hover {
+            background: #dbeafe;
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* TABLET MEDIA QUERY */
+
+        @media screen and (max-width: 768px) {
+
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                background: #15803d;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+
+        /* MOBILE MEDIA QUERY */
+
+        @media screen and (max-width: 480px) {
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                background: #dc2626;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Responsive Web Design</h1>
+        <p>HTML and CSS Media Queries</p>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <h2>Responsive Layout Cards</h2>
+
+        <div class="grid-container">
+
+            <div class="card">
+                <h3>HTML</h3>
+                <p>HTML creates webpage structure.</p>
+            </div>
+
+            <div class="card">
+                <h3>CSS</h3>
+                <p>CSS provides webpage styling.</p>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>JavaScript adds functionality.</p>
+            </div>
+
+            <div class="card">
+                <h3>Flexbox</h3>
+                <p>Used for flexible layouts.</p>
+            </div>
+
+            <div class="card">
+                <h3>CSS Grid</h3>
+                <p>Used for rows and columns.</p>
+            </div>
+
+            <div class="card">
+                <h3>Media Query</h3>
+                <p>Used for responsive design.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Responsive Web Design</p>
+    </footer>
+
+</body>
+</html>

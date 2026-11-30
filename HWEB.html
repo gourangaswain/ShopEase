@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Corporate Portfolio</title>
+    <style>
+        /* Core Reset & Variables */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        :root { --bg-dark: #0a0e17; --card-bg: #131a26; --accent: #00e676; --text-main: #ffffff; --text-muted: #8a99ad; }
+        
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Navigation Header */
+        header { background: rgba(10, 14, 23, 0.8); backdrop-filter: blur(12px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        nav a { color: var(--text-muted); text-decoration: none; margin-left: 2rem; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: var(--text-main); }
+
+        /* Hero Section */
+        .hero { padding: 12rem 0 6rem; text-align: center; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; }
+        .cta-btn { background: var(--accent); color: var(--bg-dark); border: none; padding: 14px 28px; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 230, 118, 0.3); }
+
+        /* Interactive Filter Grid Section */
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 2rem; }
+        .filter-container { padding: 4rem 0; }
+        .filter-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+        .filter-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--text-main); color: var(--bg-dark); border-color: var(--text-main); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.03); padding: 2rem; border-radius: 16px; transition: transform 0.3s, opacity 0.3s; }
+        .card.hide { display: none; }
+        .card-tag { display: inline-block; background: rgba(0, 230, 118, 0.1); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; margin-bottom: 1rem; text-transform: uppercase; }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Functional Contact Form Section */
+        .contact-container { padding: 4rem 0 8rem; max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+        .form-group input, .form-group textarea { width: 100%; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); padding: 12px; border-radius: 8px; color: var(--text-main); font-size: 1rem; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .form-status { margin-top: 1rem; text-align: center; font-weight: 600; min-height: 24px; }
+
+        /* Footer */
+        footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">NEXUS<span>.</span></div>
+            <nav>
+                <a href="#home" class="active">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero View -->
+    <section id="home" class="hero container">
+        <h1>Engineered for <span>Performance</span></h1>
+        <p>We build production-grade web systems featuring fast client-side runtimes, premium UI architecture, and robust interactive elements.</p>
+        <button class="cta-btn" onclick="scrollToSection('contact')">Get Started</button>
+    </section>
+
+    <!-- Interactive Portfolio Section -->
+    <section id="portfolio" class="container filter-container">
+        <h2 class="section-title">Our Capabilities</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterSelection('all')">Show All</button>
+            <button class="filter-btn" onclick="filterSelection('development')">Development</button>
+            <button class="filter-btn" onclick="filterSelection('design')">Design</button>
+        </div>
+
+        <div class="grid">
+            <div class="card development">
+                <span class="card-tag">Development</span>
+                <h3>Web Architecture</h3>
+                <p>High-throughput backend solutions coupled with scalable structural layouts.</p>
+            </div>
+            <div class="card design">
+                <span class="card-tag">Design</span>
+                <h3>UI Engine Design</h3>
+                <p>Creating highly functional graphic configurations with fluid layouts.</p>
+            </div>
+            <div class="card development">
+                <span class="card-tag">Development</span>
+                <h3>API Frameworks</h3>
+                <p>Constructing rest APIs engineered for asynchronous execution loops.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="contact" class="container contact-container">
+        <h2 class="section-title">Connect With Us</h2>
+        <form id="projectForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" required>
+            </div>
+            <div class="form-group">
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="userMessage">Message</label>
+                <textarea id="userMessage" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="cta-btn" style="width: 100%;">Send Message</button>
+            <div id="formStatus" class="form-status"></div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nexus Systems. Built with modern programmatic architecture.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Web Functions -->
+    <script>
+        // 1. Smooth Navigation Scroll Function
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 2. Interactive Portfolio Content Filtering
+        function filterSelection(category) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active state class on filter buttons
+            buttons.forEach(btn => {
+                if(btn.textContent.toLowerCase().includes(category)) {
+                    btn.classList.add('active');
+                } else if(category === 'all' && btn.textContent.toLowerCase().includes('all')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Toggle element visibility via classes
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        }
+
+        // 3. Contact Form Submission & Evaluation Logic
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Stop standard browser page reload
+            
+            const name = document.getElementById('userName').value;
+            const statusDiv = document.getElementById('formStatus');
+            
+            // UI confirmation message state simulation
+            statusDiv.style.color = '#00e676';
+            statusDiv.textContent = `Thank you, ${name}! Your transmission was successfully processed.`;
+            
+            // Reset input form layout after validation
+            document.getElementById('projectForm').reset();
+            
+            // Clear message status alert automatically after delay
+            setTimeout(() => { statusDiv.textContent = ''; }, 5000);
+        }
+    </script>
+</body>
+</html>

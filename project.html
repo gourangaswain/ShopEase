@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wireless Headphone</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f7f8;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #193b50;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin: 15px;
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px 10%;
+        }
+
+        .content {
+            width: 50%;
+        }
+
+        .content h4 {
+            color: #777;
+            font-size: 20px;
+        }
+
+        .content h1 {
+            color: #173b50;
+            font-size: 55px;
+            margin: 15px 0;
+        }
+
+        .content ul {
+            list-style: none;
+            line-height: 2;
+            color: #555;
+            font-size: 18px;
+        }
+
+        .content li::before {
+            content: "✓";
+            background: #173b50;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 6px;
+            margin-right: 10px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 25px;
+            margin-right: 15px;
+            border-radius: 25px;
+            background: #ff6545;
+            color: white;
+            cursor: pointer;
+        }
+
+        .product {
+            width: 40%;
+            text-align: center;
+            position: relative;
+        }
+
+        .product img {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .discount {
+            position: absolute;
+            left: 5%;
+            top: 45%;
+            background: #ff5b3d;
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .colors span {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin: 20px 5px;
+        }
+
+        .yellow {
+            background: orange;
+        }
+
+        .red {
+            background: tomato;
+        }
+
+        .black {
+            background: #263746;
+        }
+
+        .cart {
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">◉ logo</div>
+
+        <div>
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="content">
+            <h4>New Product</h4>
+
+            <h1>Wireless Headphone</h1>
+
+            <ul>
+                <li>High-Quality Sound</li>
+                <li>Noise Cancellation</li>
+                <li>Up to 15 Hours Playtime</li>
+            </ul>
+
+            <div class="buttons">
+                <button>Get Shopping</button>
+                <button>See Catalog</button>
+            </div>
+        </div>
+
+        <div class="product">
+
+            <div class="discount">50%<br>OFF</div>
+
+            <!-- Replace this image with your headphone image -->
+            <img src="headphone.png" alt="Wireless Headphone">
+
+            <div class="colors">
+                <span class="yellow"></span>
+                <span class="red"></span>
+                <span class="black"></span>
+            </div>
+
+            <button class="cart">🛒 Add to Cart</button>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
